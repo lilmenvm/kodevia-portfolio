@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kodevia — Mohamed Ahmed | Developer</title>
+  <meta name="description" content="Mohamed Ahmed (Kodevia) — Developer & Computer Science / AI student at Benha University building modern, interactive web experiences and solving problems with clean code." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= CUSTOM INTERACTIVE CURSOR ================= -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+    <span id="cursor-label" class="cursor-label"></span>
+  </div>
+
+  <!-- ================= SCROLL PROGRESS BAR ================= -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span id="scroll-progress-bar"></span>
+  </div>
+
+  <!-- ================= CINEMATIC KODEVIA INTRO PRELOADER ================= -->
+  <div id="intro-overlay" class="intro-overlay" aria-hidden="false">
+    <canvas id="intro-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle ambient aurora & grid overlay -->
+    <div class="intro-grid-bg" aria-hidden="true"></div>
+    <div class="intro-vignette" aria-hidden="true"></div>
+
+    <!-- Top corner brand tag -->
+    <div class="intro-brand">
+      <span class="intro-live-dot"></span>
+      <span class="intro-brand-tag">Kodevia · Portfolio</span>
+    </div>
+
+    <!-- Centerpiece: Animated SVG Emblem + Slash Flare + Kinetic Wordmark -->
+    <div class="intro-center">
+      <div class="intro-emblem-wrap">
+        <div class="intro-emblem-glow" aria-hidden="true"></div>
+        <svg class="intro-emblem" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="introBladeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="45%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0066ff"/>
+            </linearGradient>
+            <filter id="introGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.6" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <!-- M Monogram Stroke Draw -> Solid Fill -->
+          <path class="ie-path ie-m1" pathLength="100" d="M12 80V22L40 54L60 32L70 43L60 54L40 76L24 58V80H12Z"/>
+          <path class="ie-path ie-m2" pathLength="100" d="M96 80V28L108 18V80H96Z"/>
+          <path class="ie-path ie-m3" pathLength="100" d="M72 80V54L84 42V80H72Z"/>
+          <!-- Diagonal Sword Blade -->
+          <path class="ie-blade" pathLength="100" d="M96 8L104 10L64 62L55 55L96 8Z" fill="url(#introBladeGrad)" filter="url(#introGlow)"/>
+          <path class="ie-blade-edge" d="M96 8L100 9L59 58L55 55L96 8Z" fill="#ffffff" fill-opacity="0.72"/>
+          <!-- Crossguard & Hilt -->
+          <path class="ie-path ie-guard" pathLength="100" d="M47 49L72 69L67 74L42 54L47 49Z"/>
+          <circle class="ie-dot" cx="57" cy="61.5" r="2.8" fill="#38bdf8"/>
+          <path class="ie-path ie-hilt" pathLength="100" d="M51 66L58 72L42 90L35 84L51 66Z"/>
+          <path class="ie-pommel" d="M36 82L44 89L38 94L31 88L36 82Z" fill="#0066ff"/>
+        </svg>
+        <!-- Diagonal blade flash beam -->
+        <span class="intro-slash" aria-hidden="true"></span>
+      </div>
+
+      <div class="intro-wordmark" aria-label="Kodevia">
+        <span style="--i:0">K</span><span style="--i:1">o</span><span style="--i:2">d</span><span style="--i:3">e</span><span class="accent" style="--i:4">v</span><span class="accent" style="--i:5">i</span><span class="accent" style="--i:6">a</span>
+      </div>
+
+      <p class="intro-sub">Mohamed Ahmed · FCAI Benha</p>
+    </div>
+
+    <!-- Bottom bar: Progress bar + percentage counter + Skip -->
+    <div class="intro-footer">
+      <div class="intro-loader-wrap">
+        <div class="intro-loader-track" aria-hidden="true">
+          <span id="intro-loader-bar"></span>
+        </div>
+        <span id="intro-percent" class="intro-percent" aria-live="off">00%</span>
+      </div>
+      <button id="skip-intro" class="intro-skip" type="button" data-i18n="intro_skip">Skip intro</button>
+    </div>
+  </div>
+
+  <!-- ================= FIXED NAVIGATION BAR ================= -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Kodevia - Mohamed Ahmed home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 96" fill="none">
+            <path class="lm-dark" d="M12 80V22L40 54L60 32L70 43L60 54L40 76L24 58V80H12Z" fill="currentColor"/>
+            <path class="lm-dark" d="M96 80V28L108 18V80H96Z" fill="currentColor"/>
+            <path class="lm-dark" d="M72 80V54L84 42V80H72Z" fill="currentColor"/>
+            <path d="M96 8L104 10L64 62L55 55L96 8Z" fill="#0066ff"/>
+            <path d="M96 8L100 9L59 58L55 55L96 8Z" fill="#7dd3fc" fill-opacity="0.8"/>
+            <path class="lm-dark" d="M47 49L72 69L67 74L42 54L47 49Z" fill="currentColor"/>
+            <circle cx="57" cy="61.5" r="2.6" fill="#0066ff"/>
+            <path class="lm-dark" d="M51 66L58 72L42 90L35 84L51 66Z" fill="currentColor"/>
+            <path d="M36 82L44 89L38 94L31 88L36 82Z" fill="#0066ff"/>
+          </svg>
+        </span>
+        <span class="logo-wordmark">
+          <strong>Kode<span class="accent">via</span></strong>
+          <small>Mohamed Ahmed</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" data-nav="about" data-i18n="nav_about">About</a>
+        <a href="#expertise" data-nav="expertise" data-i18n="nav_expertise">Expertise</a>
+        <a href="#work" data-nav="work" data-i18n="nav_work">Work</a>
+        <a href="#lab" data-nav="lab" data-i18n="nav_lab">Lab</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="nav-pill-btn lang-btn" type="button" aria-label="Switch language">العربية</button>
+        <button id="theme-toggle" class="nav-icon-btn" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <a href="#contact" class="btn-solid nav-cta" data-i18n="nav_cta">Get in touch</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#expertise" data-i18n="nav_expertise">Expertise</a>
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#lab" data-i18n="nav_lab">Lab</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="#contact" class="btn-solid" data-i18n="nav_cta">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero-section">
+      <!-- Subtle mouse-reactive glow behind portrait -->
+      <div class="hero-mouse-glow" id="hero-mouse-glow" aria-hidden="true"></div>
+
+      <!-- Interactive organic contour lines & orbital rings behind portrait -->
+      <svg class="hero-contours" id="hero-contours" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="contour-layer" data-depth="18" data-wave="0.0">
+          <path class="contour c1" d="M-80 260 C 120 120, 320 180, 420 340 S 700 540, 860 390 S 1180 140, 1520 260"/>
+        </g>
+        <g class="contour-layer" data-depth="-24" data-wave="1.4">
+          <path class="contour c2" d="M-120 460 C 100 300, 340 500, 560 440 S 880 200, 1140 380 S 1380 560, 1540 420"/>
+        </g>
+        <g class="contour-layer" data-depth="28" data-wave="2.7">
+          <path class="contour c3" d="M180 960 C 260 680, 500 620, 720 660 S 1060 760, 1280 580 S 1480 420, 1560 520"/>
+        </g>
+        <g class="contour-layer" data-depth="-16" data-wave="4.0">
+          <path class="contour c4" d="M-60 700 C 140 560, 260 660, 400 760 S 780 900, 1000 740 S 1280 620, 1520 740"/>
+        </g>
+        <!-- Ambient floating ellipses -->
+        <g class="contour-layer" data-depth="34" data-wave="0.8" data-tilt="4">
+          <ellipse class="contour c5" cx="1180" cy="480" rx="220" ry="110" transform="rotate(-18 1180 480)"/>
+        </g>
+        <g class="contour-layer" data-depth="-38" data-wave="2.1" data-tilt="-6">
+          <ellipse class="contour c6" cx="1180" cy="480" rx="150" ry="68" transform="rotate(-18 1180 480)"/>
+        </g>
+        <g class="contour-layer" data-depth="30" data-wave="3.5" data-tilt="5">
+          <ellipse class="contour c7" cx="220" cy="240" rx="190" ry="88" transform="rotate(14 220 240)"/>
+        </g>
+        <!-- Portrait-centered orbital rings that react smoothly to the mouse -->
+        <g class="contour-layer" data-depth="20" data-wave="1.1" data-orbit="1">
+          <circle class="contour contour-ring cr1" cx="720" cy="435" r="245"/>
+        </g>
+        <g class="contour-layer" data-depth="-28" data-wave="2.4" data-orbit="-1.4">
+          <circle class="contour contour-ring cr2" cx="720" cy="435" r="325" stroke-dasharray="10 14"/>
+        </g>
+        <g class="contour-layer" data-depth="42" data-wave="3.9" data-orbit="0.8">
+          <ellipse class="contour contour-ring cr3" cx="720" cy="435" rx="395" ry="165" transform="rotate(-14 720 435)"/>
+        </g>
+        <!-- Subtle glowing orbit dots -->
+        <g class="contour-layer" data-depth="48" data-wave="1.8" data-orbit="1.6">
+          <circle class="contour-dot" cx="965" cy="435" r="4.5"/>
+          <circle class="contour-dot cd2" cx="475" cy="435" r="3.5"/>
+          <circle class="contour-dot cd3" cx="720" cy="110" r="4"/>
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <!-- Giant Split Name + Interactive Blueprint Portrait -->
+        <div class="hero-stage" id="hero-stage">
+          <div class="hero-word hero-word-left">
+            <h1 class="split-name" id="name-left" data-text="Mohamed">Mohamed</h1>
+            <span class="hero-badge-pill">
+              <span class="pulse-dot"></span>
+              <span>Kodevia · FCAI Benha</span>
+            </span>
+          </div>
+
+          <div class="hero-portrait-wrap" id="portrait-wrap" aria-label="Interactive portrait of Mohamed Ahmed — move cursor over image to scan robot form">
+            <img
+              src="assets/portrait-cutout.png?v=2"
+              alt="Mohamed Ahmed — Developer"
+              class="portrait-img portrait-base"
+              width="892"
+              height="1540"
+              decoding="sync"
+              fetchpriority="high"
+              draggable="false"
+            />
+            <!-- Robot / Android X-Ray layer revealed via SVG organic blob mask -->
+            <div class="portrait-blueprint-layer" id="blueprint-layer" aria-hidden="true">
+              <img
+                src="assets/portrait-blueprint.png?v=2"
+                alt=""
+                class="portrait-img portrait-blueprint"
+                width="892"
+                height="1540"
+                decoding="sync"
+                fetchpriority="high"
+                draggable="false"
+              />
+            </div>
+            <!-- Glowing animated organic edge ring following the lens -->
+            <svg class="lens-glow-svg" id="lens-glow-svg" viewBox="0 0 446 770" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <filter id="electricGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="7" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path id="lens-ring-path" d="" fill="none" stroke="#38bdf8" stroke-width="3.5" filter="url(#electricGlow)" stroke-linecap="round" opacity="0" />
+            </svg>
+          </div>
+
+          <div class="hero-word hero-word-right">
+            <span class="split-name" id="name-right" data-text="Ahmed">Ahmed</span>
+            <p class="hero-role" data-i18n="hero_role">Software Developer</p>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Bar -->
+        <div class="hero-bottom">
+          <div class="hero-intro">
+            <p data-i18n="hero_tagline">I turn ideas into real-world web apps and smart digital experiences with clean code and modern design.</p>
+          </div>
+
+          <div class="hero-hint" aria-hidden="true">
+            <span class="hint-icon">✦</span>
+            <span data-i18n="hero_hint">Hover the portrait to reveal robot scan</span>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#work" class="btn-solid" data-i18n="hero_cta_work">See my work</a>
+            <div class="hero-links-sub" aria-label="Quick contact links">
+              <button type="button" class="social-icon-btn" data-contact="email" aria-label="Email" title="Email" data-i18n-aria="label_email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </button>
+              <button type="button" class="social-icon-btn" data-contact="whatsapp" aria-label="WhatsApp" title="WhatsApp" data-i18n-aria="label_whatsapp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.81 14.21c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.37 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+              </button>
+              <button type="button" class="social-icon-btn" data-contact="github" aria-label="GitHub" title="GitHub" data-i18n-aria="label_github">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </button>
+              <button type="button" class="social-icon-btn" data-contact="instagram" aria-label="Instagram" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="about-section section-pad">
+      <div class="container">
+        <div class="about-statement reveal">
+          <h2 id="about-headline" data-i18n-html="about_headline">
+            I’m Mohamed, a developer and AI student at Benha University who turns ideas into real-world projects. I learn fast, solve problems creatively, and build things that <span class="accent">matter.</span>
+          </h2>
+        </div>
+
+        <p class="about-full-bio reveal" data-i18n="about_full_bio">
+          I am a student at the Faculty of Computers and Artificial Intelligence at Benha University, with a keen interest in programming, software development, and the creation of web and mobile applications. I possess a solid foundation in programming and am constantly striving to enhance my practical and technical skills. I am passionate about learning modern technologies and artificial intelligence, and I enjoy transforming ideas into real-world projects and applications. I am characterized by my ability to learn quickly, a spirit of exploration, creative thinking, strong problem-solving skills, and a commitment to continuous self-development.
+        </p>
+
+        <div class="about-meta reveal">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="meta_edu_l">Education</span>
+            <strong data-i18n="meta_edu_v">Faculty of Computers &amp; AI, Benha University</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="meta_focus_l">Focus</span>
+            <strong data-i18n="meta_focus_v">Web &amp; software development</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="meta_stack_l">Core stack</span>
+            <strong data-i18n="meta_stack_v">HTML5, CSS3, JavaScript, C++, Python</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="meta_brand_l">Brand</span>
+            <strong data-i18n="meta_brand_v">Kodevia · Continuous learner</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERTISE (STICKY ISOMETRIC STACK) ================= -->
+    <section id="expertise" class="expertise-section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display-lg" data-i18n-html="exp_title">From an idea<br />down to the code</h2>
+        </div>
+
+        <div class="expertise-grid">
+          <!-- Left Scrollable Items -->
+          <div class="expertise-list">
+            <article class="exp-item is-active" data-layer="0" tabindex="0">
+              <span class="exp-kicker" data-i18n="exp_1_cat">01 · Core Craft</span>
+              <h3 data-i18n="exp_1_title">Web development</h3>
+              <p data-i18n="exp_1_desc">Designing and building modern, mobile-responsive websites and interfaces using HTML, CSS, and JavaScript with a sharp focus on clean UI/UX.</p>
+              <div class="chip-row">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Responsive Design</span><span>UI/UX</span>
+              </div>
+              <small class="exp-tools" data-i18n="exp_1_tools">Modern layouts, CSS animations, Chrome DevTools</small>
+            </article>
+
+            <article class="exp-item" data-layer="1" tabindex="0">
+              <span class="exp-kicker" data-i18n="exp_2_cat">02 · Problem Solving</span>
+              <h3 data-i18n="exp_2_title">Programming</h3>
+              <p data-i18n="exp_2_desc">Solid programming fundamentals with C++ and Python, writing structured code, solving algorithmic challenges, and building strong logical thinking in VS Code.</p>
+              <div class="chip-row">
+                <span>C++</span><span>Python</span><span>Algorithms</span><span>Problem Solving</span>
+              </div>
+              <small class="exp-tools" data-i18n="exp_2_tools">Visual Studio Code, Git &amp; GitHub, structured logic</small>
+            </article>
+
+            <article class="exp-item" data-layer="2" tabindex="0">
+              <span class="exp-kicker" data-i18n="exp_3_cat">03 · Digital Products</span>
+              <h3 data-i18n="exp_3_title">Project development</h3>
+              <p data-i18n="exp_3_desc">Transforming ideas into creative, interactive digital projects powered by JavaScript and local client-side storage for fast, offline-ready experiences.</p>
+              <div class="chip-row">
+                <span>Interactive JS</span><span>Creative UI</span><span>IndexedDB</span><span>Local Storage</span>
+              </div>
+              <small class="exp-tools" data-i18n="exp_3_tools">Idea to prototype, client-side databases, modular architecture</small>
+            </article>
+
+            <article class="exp-item" data-layer="3" tabindex="0">
+              <span class="exp-kicker" data-i18n="exp_4_cat">04 · Future Tech</span>
+              <h3 data-i18n="exp_4_title">AI &amp; technology</h3>
+              <p data-i18n="exp_4_desc">Exploring artificial intelligence concepts and practical tools, researching modern technical solutions, and continuously leveling up with emerging tech.</p>
+              <div class="chip-row">
+                <span>AI Tools</span><span>Modern Tech</span><span>Research</span><span>Self-Development</span>
+              </div>
+              <small class="exp-tools" data-i18n="exp_4_tools">Benha FCAI foundation, automation curiosity, fast learning</small>
+            </article>
+          </div>
+
+          <!-- Right Sticky 3D Isometric Layered Stack -->
+          <div class="expertise-visual">
+            <div class="iso-stage" id="iso-stage" aria-hidden="true">
+              <!-- Layer 3 (Bottom): AI & Tech Core -->
+              <div class="iso-layer iso-l3" data-layer="3">
+                <div class="iso-card iso-ai">
+                  <div class="iso-card-bar">
+                    <span>AI &amp; Tech Core</span>
+                    <span class="iso-dots"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="iso-ai-grid">
+                    <div class="ai-node n-active">AI</div>
+                    <div class="ai-node">ML</div>
+                    <div class="ai-node">LLM</div>
+                    <div class="ai-node">API</div>
+                    <div class="ai-node n-active">PY</div>
+                    <div class="ai-node">LOG</div>
+                    <div class="ai-node">OPT</div>
+                    <div class="ai-node n-active">KV</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 2: Project & Storage -->
+              <div class="iso-layer iso-l2" data-layer="2">
+                <div class="iso-card iso-storage">
+                  <div class="iso-card-bar">
+                    <span>Project &amp; Storage</span>
+                    <span>IndexedDB · LS</span>
+                  </div>
+                  <div class="iso-db-flow">
+                    <div class="db-box">UI State</div>
+                    <span class="db-arrow">⇄</span>
+                    <div class="db-box db-main">JS Core</div>
+                    <span class="db-arrow">⇄</span>
+                    <div class="db-box">IndexedDB</div>
+                  </div>
+                  <div class="iso-db-bars">
+                    <span style="width:82%"></span>
+                    <span style="width:58%"></span>
+                    <span style="width:94%"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 1: Programming & Algorithms -->
+              <div class="iso-layer iso-l1" data-layer="1">
+                <div class="iso-card iso-code">
+                  <div class="iso-card-bar">
+                    <span>solution.cpp</span>
+                    <span>C++ / Python</span>
+                  </div>
+                  <div class="iso-code-lines">
+                    <div class="cl"><b class="cb">int</b> solve(vector&lt;int&gt;&amp; a) {</div>
+                    <div class="cl indent">sort(a.begin(), a.end());</div>
+                    <div class="cl indent"><b class="cb">return</b> buildKodevia(a);</div>
+                    <div class="cl">}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 0 (Top): Web Development UI -->
+              <div class="iso-layer iso-l0 is-active" data-layer="0">
+                <div class="iso-card iso-web">
+                  <div class="iso-card-bar">
+                    <span class="iso-dots"><i></i><i></i><i></i></span>
+                    <span>kodevia.dev</span>
+                  </div>
+                  <div class="iso-web-body">
+                    <div class="web-hero-block">
+                      <span class="w-pill"></span>
+                      <span class="w-line lg"></span>
+                      <span class="w-line md"></span>
+                      <span class="w-btn"></span>
+                    </div>
+                    <div class="web-side-card">
+                      <div class="w-mini"></div>
+                      <div class="w-mini accent-bg"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KINETIC WORK TRANSITION BAND ================= -->
+    <section class="work-transition" id="work" aria-label="Selected work transition">
+      <div class="work-word-wrap">
+        <span class="work-mega-text" id="work-mega-text" data-i18n="work_banner">WORK</span>
+      </div>
+      <div class="work-blue-curtain"></div>
+    </section>
+
+    <!-- ================= SELECTED WORK (STICKY STACKING CARDS) ================= -->
+    <section class="projects-section">
+      <div class="container">
+        <div class="projects-head">
+          <h2 data-i18n="selected_work">Selected work</h2>
+          <p class="projects-note" data-i18n="selected_work_note">Concept &amp; student projects crafted to showcase my web, programming, storage, and AI skills.</p>
+        </div>
+
+        <div class="cards-stack">
+          <!-- Project 1 (Dark) -->
+          <article class="stack-card card-dark" style="--card-i:0;">
+            <div class="card-top">
+              <h3 data-i18n="p1_title">Kodevia TaskFlow</h3>
+              <span class="card-cat" data-i18n="p1_cat">Web App · IndexedDB</span>
+            </div>
+            <div class="card-body">
+              <div class="card-info">
+                <p data-i18n="p1_desc">Offline-first study &amp; task planner built for university students with IndexedDB persistence, smart filters, and instant theme switching.</p>
+                <button class="btn-outline-light open-project" type="button" data-project="taskflow" data-i18n="btn_details">Work details</button>
+              </div>
+              <div class="card-art">
+                <div class="art-kanban">
+                  <div class="kb-col">
+                    <span class="kb-hd">TODO</span>
+                    <div class="kb-item"></div>
+                    <div class="kb-item short"></div>
+                    <div class="kb-item blue"></div>
+                  </div>
+                  <div class="kb-col">
+                    <span class="kb-hd">DOING</span>
+                    <div class="kb-item blue"></div>
+                    <div class="kb-item"></div>
+                  </div>
+                  <div class="kb-col">
+                    <span class="kb-hd">DONE</span>
+                    <div class="kb-item done"></div>
+                    <div class="kb-item done short"></div>
+                    <div class="kb-item done"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 (Light) -->
+          <article class="stack-card card-light" style="--card-i:1;">
+            <div class="card-top">
+              <h3 data-i18n="p2_title">AlgoViz Studio</h3>
+              <span class="card-cat" data-i18n="p2_cat">Algorithms · Interactive</span>
+            </div>
+            <div class="card-body">
+              <div class="card-info">
+                <p data-i18n="p2_desc">Visual playground for sorting and pathfinding algorithms inspired by C++ and Python coursework, with speed controls and live step counters.</p>
+                <button class="btn-outline-dark open-project" type="button" data-project="algoviz" data-i18n="btn_details">Work details</button>
+              </div>
+              <div class="card-art">
+                <div class="art-algo">
+                  <div class="algo-bars">
+                    <i style="height:34%"></i>
+                    <i style="height:68%" class="bar-blue"></i>
+                    <i style="height:48%"></i>
+                    <i style="height:92%" class="bar-blue"></i>
+                    <i style="height:26%"></i>
+                    <i style="height:78%"></i>
+                    <i style="height:56%" class="bar-blue"></i>
+                    <i style="height:84%"></i>
+                    <i style="height:42%"></i>
+                  </div>
+                  <div class="algo-stat">
+                    <span>O(n log n)</span>
+                    <span class="dot-live">Active</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 (Dark) -->
+          <article class="stack-card card-dark" style="--card-i:2;">
+            <div class="card-top">
+              <h3 data-i18n="p3_title">Benha NoteVault</h3>
+              <span class="card-cat" data-i18n="p3_cat">Local Storage · Productivity</span>
+            </div>
+            <div class="card-body">
+              <div class="card-info">
+                <p data-i18n="p3_desc">Fast browser-based code snippet and lecture note vault powered by Local Storage &amp; IndexedDB with tagging and instant keyboard search.</p>
+                <button class="btn-outline-light open-project" type="button" data-project="notevault" data-i18n="btn_details">Work details</button>
+              </div>
+              <div class="card-art">
+                <svg class="art-svg" viewBox="0 0 360 220" fill="none">
+                  <rect x="24" y="28" width="130" height="164" rx="14" fill="#0f172a" stroke="#1e3a8a" stroke-width="2"/>
+                  <rect x="42" y="52" width="76" height="8" rx="4" fill="#38bdf8"/>
+                  <rect x="42" y="74" width="94" height="6" rx="3" fill="#334155"/>
+                  <rect x="42" y="90" width="68" height="6" rx="3" fill="#334155"/>
+                  <rect x="42" y="116" width="88" height="24" rx="6" fill="#0066ff" fill-opacity="0.25" stroke="#0066ff"/>
+                  <rect x="42" y="152" width="72" height="6" rx="3" fill="#334155"/>
+                  <path d="M154 78 H210 M154 114 H210 M154 150 H210" stroke="#0066ff" stroke-width="2.5" stroke-dasharray="6 5" class="dash-flow"/>
+                  <rect x="210" y="52" width="126" height="122" rx="16" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+                  <rect x="230" y="78" width="86" height="16" rx="6" fill="#0066ff"/>
+                  <rect x="230" y="106" width="86" height="16" rx="6" fill="#1e293b"/>
+                  <rect x="230" y="134" width="86" height="16" rx="6" fill="#1e293b"/>
+                  <circle cx="305" cy="86" r="3" fill="#e0f2fe"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 (Light) -->
+          <article class="stack-card card-light" style="--card-i:3;">
+            <div class="card-top">
+              <h3 data-i18n="p4_title">PromptLab AI Hub</h3>
+              <span class="card-cat" data-i18n="p4_cat">AI &amp; Technology</span>
+            </div>
+            <div class="card-body">
+              <div class="card-info">
+                <p data-i18n="p4_desc">Smart prompt library and AI learning workbench designed to organize study prompts, coding helpers, and one-click workflow templates.</p>
+                <button class="btn-outline-dark open-project" type="button" data-project="promptlab" data-i18n="btn_details">Work details</button>
+              </div>
+              <div class="card-art">
+                <div class="art-ai-hub">
+                  <div class="hub-node h-top">Study</div>
+                  <div class="hub-node h-left">Code</div>
+                  <div class="hub-center">AI</div>
+                  <div class="hub-node h-right">UI</div>
+                  <div class="hub-node h-bottom">Debug</div>
+                  <svg class="hub-lines" viewBox="0 0 320 200" fill="none">
+                    <line x1="160" y1="36" x2="160" y2="164" stroke="#0066ff" stroke-width="2" stroke-dasharray="5 5"/>
+                    <line x1="56" y1="100" x2="264" y2="100" stroke="#0066ff" stroke-width="2" stroke-dasharray="5 5"/>
+                    <circle cx="160" cy="100" r="64" stroke="#0066ff" stroke-opacity="0.22" stroke-width="1.5"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5 (Dark) -->
+          <article class="stack-card card-dark" style="--card-i:4;">
+            <div class="card-top">
+              <h3 data-i18n="p5_title">PySolve CLI Kit</h3>
+              <span class="card-cat" data-i18n="p5_cat">Python &amp; C++</span>
+            </div>
+            <div class="card-body">
+              <div class="card-info">
+                <p data-i18n="p5_desc">Curated toolkit of C++ and Python problem-solving templates, quick math utilities, and automated edge-case checks built in VS Code.</p>
+                <button class="btn-outline-light open-project" type="button" data-project="pysolve" data-i18n="btn_details">Work details</button>
+              </div>
+              <div class="card-art">
+                <div class="art-terminal-mini">
+                  <div class="tm-bar"><i></i><i></i><i></i><span>pysolve.py</span></div>
+                  <div class="tm-body">
+                    <div><span class="t-b">$</span> python run_tests.py</div>
+                    <div class="t-ok">✔ binary_search.cpp — 12/12 passed</div>
+                    <div class="t-ok">✔ graph_bfs.py — 8/8 passed</div>
+                    <div class="t-blue">→ Ready for next challenge</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6 (Light) -->
+          <article class="stack-card card-light" style="--card-i:5;">
+            <div class="card-top">
+              <h3 data-i18n="p6_title">PixelMotion Landing</h3>
+              <span class="card-cat" data-i18n="p6_cat">UI/UX · CSS Animations</span>
+            </div>
+            <div class="card-body">
+              <div class="card-info">
+                <p data-i18n="p6_desc">Modern creative landing page showcase highlighting fluid responsive grids, scroll choreography, micro-interactions, and clean typography.</p>
+                <button class="btn-outline-dark open-project" type="button" data-project="pixelmotion" data-i18n="btn_details">Work details</button>
+              </div>
+              <div class="card-art">
+                <div class="art-radar">
+                  <div class="radar-ring r1"></div>
+                  <div class="radar-ring r2"></div>
+                  <div class="radar-ring r3"></div>
+                  <div class="radar-sweep"></div>
+                  <span class="radar-pill rp1">Desktop</span>
+                  <span class="radar-pill rp2">Mobile</span>
+                  <span class="radar-pill rp3">60 FPS</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LAB: TRY THE WORK YOURSELF ================= -->
+    <section id="lab" class="lab-section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display-lg" data-i18n="lab_title">Try the work yourself</h2>
+        </div>
+
+        <div class="lab-grid reveal">
+          <!-- Lab Card 1: Before / After Code Refactor Slider -->
+          <div class="lab-card">
+            <h3 data-i18n="lab_refactor_title">Code &amp; UI refactor</h3>
+            <p class="lab-sub" data-i18n="lab_refactor_sub">Slide across the canvas to see messy code become clean Kodevia architecture.</p>
+
+            <div class="ba-slider" id="ba-slider" role="region" aria-label="Before and after code comparison slider">
+              <!-- BEFORE layer (full background) -->
+              <div class="ba-pane ba-before">
+                <div class="code-visual messy">
+                  <div class="cv-row"><span class="cv-tag warn">!</span><span class="cv-line l-rand1"></span></div>
+                  <div class="cv-row"><span class="cv-tag warn">!</span><span class="cv-line l-rand2"></span></div>
+                  <svg class="tangle-svg" viewBox="0 0 420 170" fill="none">
+                    <path d="M20 20 C 120 150, 90 10, 210 130 S 300 10, 400 120" stroke="#94a3b8" stroke-width="2.5" stroke-opacity="0.7"/>
+                    <path d="M20 130 C 110 20, 200 160, 280 40 S 350 150, 400 30" stroke="#ef4444" stroke-width="2.5" stroke-opacity="0.65"/>
+                    <path d="M20 80 C 140 160, 170 20, 260 140 S 360 30, 400 90" stroke="#64748b" stroke-width="2" stroke-opacity="0.75"/>
+                    <path d="M20 45 C 180 10, 120 170, 240 60 S 330 160, 400 60" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.55"/>
+                    <path d="M20 110 C 100 140, 230 10, 310 150 S 370 50, 400 140" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.55"/>
+                    <circle cx="110" cy="85" r="7" fill="#ef4444" fill-opacity="0.8"/>
+                    <circle cx="240" cy="70" r="6" fill="#f59e0b" fill-opacity="0.8"/>
+                    <circle cx="320" cy="115" r="6" fill="#94a3b8"/>
+                  </svg>
+                  <div class="cv-row"><span class="cv-line l-rand3"></span></div>
+                </div>
+                <span class="ba-label ba-label-left" data-i18n="lab_before">Before</span>
+              </div>
+
+              <!-- AFTER layer (clipped by JS) -->
+              <div class="ba-pane ba-after" id="ba-after">
+                <div class="code-visual clean">
+                  <div class="clean-cols">
+                    <div class="clean-col">
+                      <span class="cc-dot"></span>
+                      <div class="cc-box active">UI</div>
+                      <div class="cc-bar"></div>
+                    </div>
+                    <div class="clean-col">
+                      <span class="cc-dot"></span>
+                      <div class="cc-box">JS</div>
+                      <div class="cc-bar"></div>
+                    </div>
+                    <div class="clean-col">
+                      <span class="cc-dot"></span>
+                      <div class="cc-box active">DB</div>
+                      <div class="cc-bar"></div>
+                    </div>
+                    <div class="clean-col">
+                      <span class="cc-dot"></span>
+                      <div class="cc-box">AI</div>
+                      <div class="cc-bar"></div>
+                    </div>
+                  </div>
+                  <div class="clean-status">
+                    <span>kodevia.module — modular · responsive · fast</span>
+                    <b>100%</b>
+                  </div>
+                </div>
+                <span class="ba-label ba-label-right" data-i18n="lab_after">After</span>
+              </div>
+
+              <div class="ba-handle" id="ba-handle" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" aria-label="Drag to compare before and after">
+                <span class="ba-knob">⇄</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab Card 2: Interactive App Stack Policy -->
+          <div class="lab-card">
+            <h3 data-i18n="lab_arch_title">App architecture</h3>
+            <p class="lab-sub" data-i18n="lab_arch_sub">Toggle each layer on and off and watch how data flows through the app.</p>
+
+            <div class="arch-diagram" id="arch-diagram">
+              <svg viewBox="0 0 420 180" fill="none">
+                <!-- Paths -->
+                <path class="arch-path" d="M62 90 H155" stroke="#0066ff" stroke-width="3"/>
+                <path class="arch-path" d="M195 90 H285" stroke="#0066ff" stroke-width="3"/>
+                <path id="path-cache" class="arch-path path-toggleable" d="M315 80 C 335 45, 355 45, 365 45" stroke="#0066ff" stroke-width="3"/>
+                <path id="path-ai" class="arch-path path-toggleable" d="M315 100 C 335 135, 355 135, 365 135" stroke="#0066ff" stroke-width="3"/>
+                <path id="path-cloud" class="arch-path" d="M315 90 H365" stroke="#0066ff" stroke-width="3"/>
+
+                <!-- Nodes -->
+                <g transform="translate(40,90)">
+                  <circle r="22" class="arch-node-bg"/>
+                  <text y="5" text-anchor="middle" class="arch-txt">User</text>
+                </g>
+                <g transform="translate(175,90)">
+                  <rect x="-24" y="-22" width="48" height="44" rx="10" class="arch-node-accent"/>
+                  <text y="5" text-anchor="middle" class="arch-txt-white">UI</text>
+                </g>
+                <g transform="translate(295,90)">
+                  <circle r="22" class="arch-node-bg"/>
+                  <text y="5" text-anchor="middle" class="arch-txt">JS</text>
+                </g>
+                <g transform="translate(382,45)" id="node-cache">
+                  <rect x="-28" y="-16" width="56" height="32" rx="8" class="arch-pill-node"/>
+                  <text y="4" text-anchor="middle" class="arch-txt-sm">LocalDB</text>
+                </g>
+                <g transform="translate(382,90)">
+                  <rect x="-28" y="-16" width="56" height="32" rx="8" class="arch-pill-node active"/>
+                  <text y="4" text-anchor="middle" class="arch-txt-sm">DOM</text>
+                </g>
+                <g transform="translate(382,135)" id="node-ai">
+                  <rect x="-28" y="-16" width="56" height="32" rx="8" class="arch-pill-node"/>
+                  <text y="4" text-anchor="middle" class="arch-txt-sm">AI API</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="arch-toggles">
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-cache" checked />
+                <span class="toggle-ui"></span>
+                <span data-i18n="lab_t1">Enable IndexedDB offline caching</span>
+              </label>
+              <label class="toggle-row">
+                <input type="checkbox" id="toggle-ai" />
+                <span class="toggle-ui"></span>
+                <span data-i18n="lab_t2">Route smart prompts to AI layer</span>
+              </label>
+            </div>
+
+            <p class="arch-status" id="arch-status" data-i18n="arch_status_default">Offline-first mode active. Enable AI layer to unlock smart suggestions.</p>
+          </div>
+        </div>
+
+        <!-- Lab Card 3: Full-width Interactive Terminal -->
+        <div class="lab-card terminal-card reveal">
+          <div class="term-header">
+            <div>
+              <h3 data-i18n="term_title">Terminal</h3>
+              <p class="lab-sub" data-i18n="term_sub">Type a command, or press one below.</p>
+            </div>
+            <span class="term-badge">kodevia-sh · v1.0</span>
+          </div>
+
+          <div class="term-screen" id="term-screen" tabindex="0">
+            <div class="term-output" id="term-output">
+              <div class="term-line muted">Type help to see the commands.</div>
+            </div>
+            <form class="term-input-row" id="term-form">
+              <label for="term-input" class="term-prompt">visitor@kodevia:~$</label>
+              <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="help" />
+            </form>
+          </div>
+
+          <div class="term-pills" aria-label="Quick terminal commands">
+            <button type="button" data-cmd="about">about</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="work">work</button>
+            <button type="button" data-cmd="tools">tools</button>
+            <button type="button" data-cmd="github">github</button>
+            <button type="button" data-cmd="sword">sword</button>
+            <button type="button" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT I CAN DO FOR YOU ================= -->
+    <section class="services-section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display-lg" data-i18n="srv_title">What I can do for you</h2>
+        </div>
+
+        <div class="services-grid reveal">
+          <div class="srv-col">
+            <h3 data-i18n="srv_c1_title">Web &amp; UI development</h3>
+            <ul>
+              <li data-i18n="srv_c1_1">Responsive websites and modern landing pages</li>
+              <li data-i18n="srv_c1_2">Interactive web apps using HTML5, CSS3 &amp; JavaScript</li>
+              <li data-i18n="srv_c1_3">UI/UX improvements and smooth CSS animations</li>
+              <li data-i18n="srv_c1_4">Offline-ready features with IndexedDB &amp; Local Storage</li>
+            </ul>
+          </div>
+
+          <div class="srv-col">
+            <h3 data-i18n="srv_c2_title">Programming &amp; AI</h3>
+            <ul>
+              <li data-i18n="srv_c2_1">Problem solving and clean code in C++ &amp; Python</li>
+              <li data-i18n="srv_c2_2">Algorithms and logical architecture foundations</li>
+              <li data-i18n="srv_c2_3">Turning creative ideas into working digital prototypes</li>
+              <li data-i18n="srv_c2_4">Exploring AI tools and modern developer workflows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS & TECHNOLOGIES CLOUD ================= -->
+    <section id="tools" class="tools-section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="display-lg" data-i18n="tools_title">Tools and technologies</h2>
+        </div>
+
+        <div class="tools-filters reveal" role="tablist" aria-label="Filter tools by category">
+          <button type="button" class="tf-btn is-active" data-filter="all" data-i18n="tf_all">All</button>
+          <button type="button" class="tf-btn" data-filter="languages" data-i18n="tf_lang">Languages</button>
+          <button type="button" class="tf-btn" data-filter="web" data-i18n="tf_web">Web dev</button>
+          <button type="button" class="tf-btn" data-filter="devtools" data-i18n="tf_dev">Dev tools</button>
+          <button type="button" class="tf-btn" data-filter="storage" data-i18n="tf_stor">Storage</button>
+          <button type="button" class="tf-btn" data-filter="designai" data-i18n="tf_ai">Design &amp; AI</button>
+        </div>
+
+        <div class="tools-wall reveal" id="tools-wall">
+          <span class="tool-word" data-cats="languages">C++</span>
+          <span class="tool-word" data-cats="languages">Python</span>
+          <span class="tool-word" data-cats="languages web">JavaScript</span>
+          <span class="tool-word" data-cats="web">HTML5</span>
+          <span class="tool-word" data-cats="web">CSS3</span>
+          <span class="tool-word" data-cats="web languages">ES6+</span>
+          <span class="tool-word" data-cats="web designai">Responsive Design</span>
+          <span class="tool-word" data-cats="devtools">VS Code</span>
+          <span class="tool-word" data-cats="devtools">Git</span>
+          <span class="tool-word" data-cats="devtools">GitHub</span>
+          <span class="tool-word" data-cats="devtools web">Chrome DevTools</span>
+          <span class="tool-word" data-cats="storage">IndexedDB</span>
+          <span class="tool-word" data-cats="storage">Local Storage</span>
+          <span class="tool-word" data-cats="designai">UI/UX Basics</span>
+          <span class="tool-word" data-cats="designai">AI Tools</span>
+          <span class="tool-word" data-cats="designai web">CSS Animations</span>
+        </div>
+
+        <p class="tools-note reveal" data-i18n="tools_note">Note: This list reflects the tools and technologies from my projects and studies — some represent solid fundamentals or active areas of learning.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CONTACT / FOOTER (ELECTRIC BLUE) ================= -->
+  <footer id="contact" class="contact-section">
+    <!-- Giant translucent sword watermark -->
+    <svg class="contact-watermark" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+      <path d="M12 80V22L40 54L60 32L70 43L60 54L40 76L24 58V80H12Z" fill="#0038a8"/>
+      <path d="M96 80V28L108 18V80H96Z" fill="#0038a8"/>
+      <path d="M72 80V54L84 42V80H72Z" fill="#0038a8"/>
+      <path d="M96 8L104 10L64 62L55 55L96 8Z" fill="#0038a8"/>
+      <path d="M47 49L72 69L67 74L42 54L47 49Z" fill="#0038a8"/>
+      <path d="M51 66L58 72L42 90L35 84L51 66Z" fill="#0038a8"/>
+      <path d="M36 82L44 89L38 94L31 88L36 82Z" fill="#0038a8"/>
+    </svg>
+
+    <div class="container contact-inner">
+      <h2 class="contact-title" data-i18n="contact_title">Tell me what you need</h2>
+
+      <form id="contact-form" class="madlibs-form">
+        <div class="madlibs-line">
+          <span data-i18n="ml_hi">Hi Mohamed, I’m</span>
+          <input id="ml-name" type="text" placeholder="your name" data-i18n-placeholder="ml_name_ph" autocomplete="name" />
+          <span data-i18n="ml_need">I need help with</span>
+        </div>
+
+        <div class="madlibs-line">
+          <select id="ml-topic" aria-label="Select project topic">
+            <option value="a responsive website" data-i18n="ml_opt_1">a responsive website</option>
+            <option value="a JavaScript web app" data-i18n="ml_opt_2">a JavaScript web app</option>
+            <option value="UI/UX &amp; animation upgrades" data-i18n="ml_opt_3">UI/UX &amp; animation upgrades</option>
+            <option value="a C++ / Python project" data-i18n="ml_opt_4">a C++ / Python project</option>
+            <option value="an AI-powered idea" data-i18n="ml_opt_5">an AI-powered idea</option>
+            <option value="collaboration &amp; learning" data-i18n="ml_opt_6">collaboration &amp; learning</option>
+          </select>
+        </div>
+
+        <label class="details-label" for="ml-details" data-i18n="ml_details_label">Details (optional)</label>
+        <textarea id="ml-details" rows="3" placeholder="Tell me briefly about your idea or timeline..." data-i18n-placeholder="ml_details_ph"></textarea>
+
+        <div class="contact-btns">
+          <button type="submit" class="btn-dark-solid btn-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span data-i18n="btn_send_email">Send by email</span>
+          </button>
+          <button type="button" id="btn-whatsapp" class="btn-outline-dark-blue btn-with-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.81 14.21c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.37 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            <span data-i18n="btn_whatsapp">Send via WhatsApp</span>
+          </button>
+          <button type="button" id="btn-copy-msg" class="btn-outline-dark-blue btn-with-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span data-i18n="btn_copy">Copy message</span>
+          </button>
+        </div>
+        <p class="contact-disclaimer" data-i18n="contact_note">Nothing is stored here. Your message opens as a draft so you choose when to send it.</p>
+      </form>
+
+      <div class="contact-direct-links" aria-label="Direct contact channels">
+        <button type="button" class="direct-icon-btn" data-contact="email" aria-label="Email" title="Email" data-i18n-aria="label_email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span data-i18n="label_email">Email</span>
+        </button>
+        <button type="button" class="direct-icon-btn" data-contact="whatsapp" aria-label="WhatsApp" title="WhatsApp" data-i18n-aria="label_whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.81 14.21c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.37 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span data-i18n="label_whatsapp">WhatsApp</span>
+        </button>
+        <button type="button" class="direct-icon-btn" data-contact="github" aria-label="GitHub" title="GitHub" data-i18n-aria="label_github">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span data-i18n="label_github">GitHub</span>
+        </button>
+        <button type="button" class="direct-icon-btn" data-contact="instagram" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          <span>Instagram</span>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#hero" class="back-top" data-i18n="back_top">Back to top ↑</a>
+        <div class="footer-mega-row">
+          <div class="footer-mega-name">Kodevia</div>
+          <span class="footer-sub-credit">Mohamed Ahmed · FCAI Benha</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= PROJECT DETAILS MODAL ================= -->
+  <div id="project-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      <span class="modal-cat" id="modal-cat"></span>
+      <h3 id="modal-title"></h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-section">
+        <h4 data-i18n="modal_highlights">Key highlights</h4>
+        <ul id="modal-features"></ul>
+      </div>
+      <div class="chip-row" id="modal-stack"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-solid btn-with-icon" data-contact="github">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span data-i18n="modal_github">View GitHub</span>
+        </button>
+        <a href="#contact" class="btn-pill-ghost" id="modal-discuss" data-i18n="modal_discuss">Build something similar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

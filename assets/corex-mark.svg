@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#0066ff"/>
+      <stop offset="100%" stop-color="#0044cc"/>
+    </linearGradient>
+  </defs>
+  <!-- Bold geometric M monogram -->
+  <path d="M12 80V22L40 54L60 32L70 43L60 54L40 76L24 58V80H12Z" fill="#0b0d12"/>
+  <path d="M96 80V28L108 18V80H96Z" fill="#0b0d12"/>
+  <path d="M72 80V54L84 42V80H72Z" fill="#0b0d12"/>
+  <!-- Diagonal hero sword piercing through the M -->
+  <g transform="translate(0,0)">
+    <!-- Blade -->
+    <path d="M96 8L104 10L64 62L55 55L96 8Z" fill="url(#bladeGrad)"/>
+    <!-- Blade razor highlight -->
+    <path d="M96 8L100 9L59 58L55 55L96 8Z" fill="#a5f3fc" fill-opacity="0.72"/>
+    <!-- Crossguard -->
+    <path d="M47 49L72 69L67 74L42 54L47 49Z" fill="#0b0d12"/>
+    <!-- Guard accent dot -->
+    <circle cx="57" cy="61.5" r="2.8" fill="#0066ff"/>
+    <!-- Hilt / Handle -->
+    <path d="M51 66L58 72L42 90L35 84L51 66Z" fill="#0b0d12"/>
+    <!-- Hilt wrap lines -->
+    <path d="M47 71L54 77M43 75.5L50 81.5" stroke="#0066ff" stroke-width="2" stroke-linecap="round"/>
+    <!-- Pommel -->
+    <path d="M36 82L44 89L38 94L31 88L36 82Z" fill="url(#bladeGrad)"/>
+  </g>
+</svg>
